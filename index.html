@@ -7,6 +7,56 @@
   <link href="css/reset.css" rel="stylesheet" type="text/css"/>
   <link href="css/main.css" rel="stylesheet" type="text/css"/>
   <link href="css/orientation_utils.css" rel="stylesheet" type="text/css"/>
+  <style>
+    .orientation-msg-container {
+      background-color: #333 !important;
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 999999;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .phone-rotation-warning {
+      position: relative;
+      width: 200px;
+      height: 200px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .phone-silhouette {
+      width: 120px;
+      height: 60px;
+      background-color: #000;
+      border-radius: 8px;
+      transform: rotate(-45deg);
+      position: relative;
+      border: 2px solid #1a1a1a;
+    }
+    
+    .phone-silhouette::after {
+      content: '';
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 6px;
+      height: 6px;
+      background-color: #333;
+      border-radius: 50%;
+    }
+
+    /* Override ctl_utils behavior if needed */
+    body[data-orientation="portrait"] .orientation-msg-container {
+      display: flex !important;
+    }
+  </style>
   <link href="css/ios_fullscreen.css" rel="stylesheet" type="text/css"/>
   <link href="./favicon.ico" rel="shortcut icon" type="image/x-icon">
    <meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
@@ -151,7 +201,7 @@
                            }
                            //...ADD YOUR CODE HERE EVENTUALLY
                     });
-					 
+						 
                     if(isIOS()){ 
                         setTimeout(function(){sizeHandler();},200); 
                     }else{ sizeHandler(); } 
@@ -166,9 +216,9 @@
   <canvas class="ani_hack" height="1080" id="canvas" width="1920">
   </canvas>
   <div class="orientation-msg-container" data-orientation="landscape">
-   <p class="orientation-msg-text">
-    Please rotate your device
-   </p>
+    <div class="phone-rotation-warning">
+      <div class="phone-silhouette"></div>
+    </div>
   </div>
   <div id="block_game" style="position: fixed; background-color: transparent; top: 0px; left: 0px; width: 100%; height: 100%; display:none">
   </div>
